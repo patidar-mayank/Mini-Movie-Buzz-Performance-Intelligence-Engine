@@ -1,0 +1,41 @@
+tmdb:
+  base_url: "https://api.themoviedb.org/3"
+  # Set TMDB_API_KEY environment variable — never hardcode here
+  popular_pages: 3          # pages of popular movies to fetch (20 per page)
+  top_rated_pages: 2
+  rate_limit_sleep: 0.25    # seconds between requests
+
+youtube:
+  # Set YOUTUBE_API_KEY environment variable
+  # Free quota: 10,000 units/day; videos.list = 1 unit per batch of 50
+  # Get key: https://console.cloud.google.com → YouTube Data API v3
+  batch_size: 50
+
+pipeline:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  raw_file: "movies_raw.json"
+  processed_file: "movies_processed.csv"
+  min_movies: 30
+
+mongodb:
+  # Set MONGO_URI environment variable for Atlas; falls back to local
+  db_name: "recobee"
+  raw_collection: "movies_raw"
+  processed_collection: "movies_processed"
+
+ml:
+  test_size: 0.2
+  random_state: 42
+  buzz_high_threshold: 0.5   # normalized buzz_score above this → High Buzz
+
+llm:
+  # Set GROQ_API_KEY or BEDROCK_REGION env vars
+  model: "openai/gpt-oss-20b"        # Groq model; swap for bedrock model id in production
+  max_tokens: 300
+  max_completion_tokens: 1024
+  reasoning_effort: "low"
+  reasoning_format: "hidden"
+  temperature: 0.3
+
+holiday_months: [11, 12, 6, 7]   # Nov/Dec (holiday season) + Jun/Jul (summer blockbuster)

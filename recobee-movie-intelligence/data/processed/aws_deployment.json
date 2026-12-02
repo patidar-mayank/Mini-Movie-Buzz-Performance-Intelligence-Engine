@@ -1,0 +1,11 @@
+{
+  "bucket": "recobee-data-mayank-2025",
+  "lambda_function": "recobee-pipeline",
+  "lambda_arn": "arn:aws:lambda:ap-southeast-2:308728609516:function:recobee-pipeline",
+  "region": "ap-southeast-2",
+  "s3_trigger": "s3://recobee-data-mayank-2025/raw/*.json \u2192 recobee-pipeline",
+  "cloudwatch_logs": "/aws/lambda/recobee-pipeline",
+  "console_s3": "https://s3.console.aws.amazon.com/s3/buckets/recobee-data-mayank-2025",
+  "console_lambda": "https://ap-southeast-2.console.aws.amazon.com/lambda/home?region=ap-southeast-2#/functions/recobee-pipeline",
+  "console_logs": "https://ap-southeast-2.console.aws.amazon.com/cloudwatch/home?region=ap-southeast-2#logsV2:log-groups/log-group/$252Faws$252Flambda$252Frecobee-pipeline"
+}
